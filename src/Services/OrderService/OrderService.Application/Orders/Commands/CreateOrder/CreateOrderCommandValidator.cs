@@ -19,8 +19,8 @@ namespace OrderService.Application.Orders.Commands.CreateOrder
             RuleForEach(x => x.Items).ChildRules(item =>
             {
                 item.RuleFor(i => i.ProductId).NotEmpty();
-                item.RuleFor(i => i.ProductName).NotEmpty().MaximumLength(200);
-                item.RuleFor(i => i.UnitPrice).GreaterThan(0);
+                //item.RuleFor(i => i.ProductName).NotEmpty().MaximumLength(200);
+                //item.RuleFor(i => i.UnitPrice).GreaterThan(0);
                 item.RuleFor(i => i.Quantity).InclusiveBetween(1, 100);
             });
         }
